@@ -5,10 +5,26 @@
     "description": "Import-ready collection for every HTTP endpoint exposed by the Quarkus code assignment, including the fulfilment-assignment bonus.\n\nStart the application with `./mvnw quarkus:dev`, then run requests individually or run each folder in its defined order. Create requests capture generated identifiers into collection variables so their update, replacement, filtering, and delete requests can reuse them.\n\nLocation resolution and legacy-store synchronization are internal application operations and therefore do not have their own HTTP endpoints.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'X-Tenant-ID', value: pm.collectionVariables.get('tenantId') });"
+        ]
+      }
+    }
+  ],
   "variable": [
     {
       "key": "baseUrl",
       "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "tenantId",
+      "value": "postman-demo",
       "type": "string"
     },
     {

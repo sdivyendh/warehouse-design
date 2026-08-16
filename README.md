@@ -201,6 +201,20 @@ The main API paths are:
 | Warehouses | `/warehouse` |
 | Fulfilment assignments | `/fulfilment-assignments` |
 
+Every REST request must include a tenant identifier. Tenant IDs are 1-64 characters and may use
+letters, numbers, dots, underscores, and hyphens:
+
+```sh
+curl -H 'X-Tenant-ID: example-tenant' http://localhost:8080/warehouse
+```
+
+Rate limiting uses an independent sliding window for each tenant. Responses include
+`RateLimit-Limit`, `RateLimit-Remaining`, and `X-Tenant-ID`; rejected requests return HTTP 429 and
+also include `Retry-After`. The defaults allow 100 requests per minute and can be overridden with
+`RATE_LIMIT_REQUESTS` and an ISO-8601 `RATE_LIMIT_WINDOW` value such as `PT30S`. The limiter is
+local to an application instance; production deployments that need a quota shared by multiple
+instances should replace its in-memory store with a distributed one such as Redis.
+
 Location resolution and legacy-store synchronization are internal application operations and do not
 have separate HTTP endpoints.
 
