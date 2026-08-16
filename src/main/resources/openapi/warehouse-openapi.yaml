@@ -4,6 +4,9 @@ info:
   description: API for managing warehouse units
   version: 1.0.0
 
+security:
+  - TenantId: []
+
 paths:
   /warehouse:
     get:
@@ -138,6 +141,12 @@ paths:
                 $ref: '#/components/schemas/Error'
 
 components:
+  securitySchemes:
+    TenantId:
+      type: apiKey
+      name: X-Tenant-ID
+      in: header
+      description: Tenant whose isolated request quota should be used
   schemas:
     Warehouse:
       type: object
